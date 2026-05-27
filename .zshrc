@@ -1,14 +1,18 @@
-ZINIT_HOME="${XDG_DATA_HOMEL:-${HOME}/.local/share}/zinit/zinit.git"
+typeset -U path PATH
+typeset -U ld_library_path LD_LIBRARY_PATH
 
-path+=('/home/iver/.local/bin')
-path+=('/home/iverfix/.local/bin')
-path+=('/snap/bin')
-path+=('/opt/gcc-15/bin')
-path+=('/Users/iver/.cargo/bin');
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+
+path+=(
+    "$HOME/.local/bin"
+    "$HOME/.cargo/bin"
+    /snap/bin
+    /opt/gcc-15/bin
+)
 ld_library_path+=('/opt/gcc-15/lib64')
 
 if [ ! -d "$ZINIT_HOME" ]; then
-	mkdir -p "$(dirname $ZINIT_HOME)"
+	mkdir -p "$(dirname "$ZINIT_HOME")"
 	git clone https://github.com/zdharma-continuum/zinit "$ZINIT_HOME"
 fi
 
@@ -49,7 +53,7 @@ setopt hist_ignore_dups
 setopt hist_find_no_dups
 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLOURS}"
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 
