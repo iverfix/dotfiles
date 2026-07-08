@@ -41,10 +41,7 @@ vim.lsp.config('clangd', {
     '--fallback-style=llvm',
   },
   filetypes = { 'c', 'cpp', 'cuda' },
-  root_markers = { '.clangd', '.clang-tidy', 'compile_commands.json', '.git' },
-  capabilities = {
-    offsetEncoding = { 'utf-8', 'utf-16' },
-  },
+  root_markers = { '.clangd', '.clang-tidy', 'compile_commands.json', '.git' }
 })
 
 vim.lsp.config('lua_ls', {
@@ -79,7 +76,22 @@ vim.lsp.config('rust_analyzer', {
 -- these in your runtime path (or from nvim-lspconfig's internal library)
 vim.lsp.enable({ 'clangd', 'rust_analyzer', 'lua_ls', 'cmake' })
 
+
+-- Clangd-specific keymaps
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client.name == "clangd" then
+      vim.keymap.set("n", "<leader>hh", "<cmd>LspClangdSwitchSourceHeader<CR>", {
+        buffer = args.buf,
+        desc = "Switch between source and header",
+      })
+    end
+  end,
+})
+
 -- 6. Bonus: Neovim 0.12 Native Autocomplete
 -- You can now replace nvim-cmp with this one line:
+vim.o.autocomplete = true
 vim.opt.completeopt = { 'menu', 'menuone', 'noselect', 'fuzzy' }
 -- (0.12+ features a built-in completion UI that triggers automatically)im.lsp.start({ name = 'rust_analyzer' })
