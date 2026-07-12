@@ -87,6 +87,35 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+    local map = function(lhs, rhs, desc)
+      vim.keymap.set("n", lhs, rhs, {
+        buffer = args.buf,
+        desc = desc,
+      })
+    end
+
+    -- Common keymaps
+    map("gd", vim.lsp.buf.definition, "Go to definition")
+    map("gr", vim.lsp.buf.references, "References")
+    map("gi", vim.lsp.buf.implementation, "Implementation")
+    map("K", vim.lsp.buf.hover, "Hover")
+    map("gca", vim.lsp.buf.code_action, "Code action")
+
+    -- Server-specific
+    if client.name == "clangd" then
+      map("<leader>hh", "<cmd>LspClangdSwitchSourceHeader<CR>",
+        "Switch source/header")
+    elseif client.name == "rust_analyzer" then
+      map("<leader>rr", function()
+        vim.cmd.RustLsp("runnables")
+      end, "Rust runnables")
+    end
+  end,
+})
+
 -- 6. Bonus: Neovim 0.12 Native Autocomplete
 -- You can now replace nvim-cmp with this one line:
 vim.opt.completeopt = { 'menu', 'menuone', 'noselect', 'fuzzy' }
