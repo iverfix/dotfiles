@@ -4,6 +4,7 @@ require('conform').setup({
     c = { 'clang-format' },
     lua = { 'stylua' },
     rust = { 'rustfmt' },
+    cmake = { 'gersemi' },
     -- add more filetypes if needed
   },
   format_on_save = {

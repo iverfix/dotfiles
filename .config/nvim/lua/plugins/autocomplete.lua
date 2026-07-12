@@ -1,10 +1,10 @@
-require("blink.cmp").setup({
+require('blink.cmp').setup({
   keymap = {
-    preset = "super-tab",
+    preset = 'super-tab',
   },
 
   appearance = {
-    nerd_font_variant = "mono",
+    nerd_font_variant = 'mono',
   },
 
   completion = {
@@ -15,14 +15,14 @@ require("blink.cmp").setup({
 
   sources = {
     default = {
-      "lsp",
-      "path",
-      "snippets",
-      "buffer",
+      'lsp',
+      'path',
+      'snippets',
+      'buffer',
     },
   },
 
   fuzzy = {
-    implementation = "prefer_rust",
+    implementation = 'prefer_rust',
   },
 })
