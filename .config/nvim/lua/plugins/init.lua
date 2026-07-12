@@ -11,7 +11,19 @@ vim.pack.add({
   { src = 'https://github.com/neovim/nvim-lspconfig' },
   { src = 'https://github.com/nvim-tree/nvim-web-devicons' },
   { src = 'https://github.com/nvim-lualine/lualine.nvim' },
-  { src = 'https://github.com/saghen/blink.lib'}, 
+  { src = 'https://github.com/saghen/blink.lib' },
+  { src = 'https://github.com/christoomey/vim-tmux-navigator' },
   { src = 'https://github.com/saghen/blink.cmp' },
   { src = 'https://github.com/rafamadriz/friendly-snippets' },
 })
+
+
+require('plugins.autocomplete')
+require('plugins.telescope')
+require('plugins.treesitter')
+require('plugins.colors')
+require('plugins.gitsigns')
+require('plugins.conform')
+require('plugins.lsp')
+require('plugins.lualines')
+require('plugins.nvim-tmux-navigator')

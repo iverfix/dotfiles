@@ -1,19 +1,12 @@
-return {
-  'christoomey/vim-tmux-navigator',
-  cmd = {
-    'TmuxNavigateLeft',
-    'TmuxNavigateDown',
-    'TmuxNavigateUp',
-    'TmuxNavigateRight',
-    'TmuxNavigatePrevious',
-    'TmuxNavigatorProcessList',
-  },
-  keys = {
-    { '<c-h>', '<cmd><C-U>TmuxNavigateLeft<cr>' },
-    { '<c-j>', '<cmd><C-U>TmuxNavigateDown<cr>' },
-    { '<c-k>', '<cmd><C-U>TmuxNavigateUp<cr>' },
-    { '<c-l>', '<cmd><C-U>TmuxNavigateRight<cr>' },
-    { '<c-\\>', '<cmd><C-U>TmuxNavigatePrevious<cr>' },
-    { '<leader>\\', '<cmd>vsplit<cr>', desc = 'Split window vertically to the right' },
-  },
-}
+vim.keymap.set("n", "<C-h>", "<Cmd>TmuxNavigateLeft<CR>")
+vim.keymap.set("n", "<C-j>", "<Cmd>TmuxNavigateDown<CR>")
+vim.keymap.set("n", "<C-k>", "<Cmd>TmuxNavigateUp<CR>")
+vim.keymap.set("n", "<C-l>", "<Cmd>TmuxNavigateRight<CR>")
+vim.keymap.set("n", "<C-\\>", "<Cmd>TmuxNavigatePrevious<CR>")
+
+vim.keymap.set(
+  "n",
+  "<leader>\\",
+  "<Cmd>vsplit<CR>",
+  { desc = "Split window vertically to the right" }
+)
