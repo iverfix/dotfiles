@@ -8,8 +8,6 @@ require('vim._core.ui2').enable({
   },
 })
 
-
-
 require('autocmds')
 require('remap')
 require('set')

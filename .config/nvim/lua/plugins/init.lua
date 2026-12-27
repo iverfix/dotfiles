@@ -15,8 +15,8 @@ vim.pack.add({
   { src = 'https://github.com/christoomey/vim-tmux-navigator' },
   { src = 'https://github.com/saghen/blink.cmp' },
   { src = 'https://github.com/rafamadriz/friendly-snippets' },
+  { src = 'https://github.com/stevearc/oil.nvim' },
 })
-
 
 require('plugins.autocomplete')
 require('plugins.telescope')
@@ -27,3 +27,4 @@ require('plugins.conform')
 require('plugins.lsp')
 require('plugins.lualines')
 require('plugins.nvim-tmux-navigator')
+require('plugins.oil')
